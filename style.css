@@ -5,6 +5,10 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #fff8f0;
@@ -20,6 +24,7 @@ header {
 
 header h1 {
     font-size: 35px;
+    margin-bottom: 8px;
 }
 
 nav {
@@ -33,6 +38,10 @@ nav a {
     font-weight: bold;
 }
 
+nav a:hover {
+    color: #ffdfaa;
+}
+
 section {
     padding: 45px 20px;
     text-align: center;
@@ -43,6 +52,10 @@ h2 {
     margin-bottom: 20px;
 }
 
+h3 {
+    margin: 15px 0;
+}
+
 .hero {
     background: #f0ddc7;
     padding: 90px 20px;
@@ -50,6 +63,10 @@ h2 {
 
 .hero h2 {
     font-size: 32px;
+}
+
+.hero p {
+    margin: 15px;
 }
 
 .btn {
@@ -62,17 +79,30 @@ h2 {
     border-radius: 6px;
 }
 
-input, select {
+input, select, textarea {
+    display: inline-block;
     padding: 12px;
     margin: 10px;
     border: 1px solid #bbb;
     border-radius: 5px;
-    max-width: 90%;
+    font-size: 15px;
+    max-width: 95%;
+}
+
+textarea {
+    width: 90%;
+    resize: vertical;
+}
+
+#search {
+    width: 300px;
 }
 
 .products {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit, minmax(230px, 1fr)
+    );
     gap: 25px;
     max-width: 1100px;
     margin: 25px auto;
@@ -92,8 +122,24 @@ input, select {
     border-radius: 8px;
 }
 
-.product h3, .product p {
+.product h3 {
+    color: #704526;
     margin: 12px;
+}
+
+.product p {
+    margin: 10px;
+    font-weight: bold;
+}
+
+.model-select {
+    width: 95%;
+    margin: 10px auto;
+}
+
+.model-name {
+    color: #704526;
+    font-weight: bold;
 }
 
 button {
@@ -104,6 +150,7 @@ button {
     border-radius: 6px;
     cursor: pointer;
     margin: 8px;
+    font-size: 14px;
 }
 
 button:hover, .btn:hover {
@@ -115,8 +162,46 @@ button:hover, .btn:hover {
 }
 
 #cartItems, #orderList, #adminProducts {
-    max-width: 700px;
+    max-width: 750px;
     margin: 20px auto;
+}
+
+.cart-item {
+    background: white;
+    padding: 15px;
+    margin: 12px;
+    border-radius: 8px;
+}
+
+.checkout-form {
+    background: white;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ccc;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+    width: 95%;
+}
+
+.cancel-btn {
+    background: #777;
+}
+
+.success-message {
+    background: #e0f5df;
+    color: #17652b;
+    padding: 25px;
+    max-width: 500px;
+    margin: 25px auto;
+    border-radius: 12px;
+}
+
+.success-message h2 {
+    color: #17652b;
 }
 
 footer {
@@ -124,14 +209,29 @@ footer {
     color: white;
     text-align: center;
     padding: 20px;
+    line-height: 1.8;
 }
 
 @media(max-width: 600px) {
     nav a {
         display: inline-block;
+        margin: 8px;
     }
 
     .hero h2 {
         font-size: 24px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .product {
+        width: 95%;
+        margin: auto;
+    }
+
+    input, select, textarea {
+        width: 95%;
     }
 }
